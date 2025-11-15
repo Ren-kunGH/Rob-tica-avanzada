@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solicitar Demo - Robótica Avanzada</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        padding-top: 70px;
+      }
+      footer {
+        background: #212529;
+        color: #fff;
+        padding: 1rem 0;
+        margin-top: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar simple (coherente con la página principal) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">Robótica Avanzada</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navDemo"
+          aria-controls="navDemo"
+          aria-expanded="false"
+          aria-label="Alternar navegación"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navDemo">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#servicios">Servicios</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="roboticafaq.html">FAQ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#contacto">Contactos</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- Encabezado -->
+      <div class="row">
+        <div class="col-12">
+          <h1 class="mt-3">Solicitar demo</h1>
+          <p class="lead">
+            Rellena el formulario para solicitar una demostración personalizada
+            de nuestras soluciones robóticas.
+          </p>
+        </div>
+      </div>
+
+      <!-- Formulario de solicitud de demo -->
+      <div class="row">
+        <div class="col-12 col-md-8">
+          <form id="demoForm" class="mt-3">
+            <!-- Empresa / Nombre -->
+            <div class="mb-3">
+              <label for="empresa" class="form-label">Empresa o Nombre</label>
+              <input
+                type="text"
+                id="empresa"
+                class="form-control"
+                placeholder="Nombre de la empresa o tu nombre"
+                required
+              />
+            </div>
+
+            <!-- Correo -->
+            <div class="mb-3">
+              <label for="demoEmail" class="form-label"
+                >Correo electrónico</label
+              >
+              <input
+                type="email"
+                id="demoEmail"
+                class="form-control"
+                placeholder="tu@ejemplo.com"
+                required
+              />
+            </div>
+
+            <!-- Teléfono -->
+            <div class="mb-3">
+              <label for="telefono" class="form-label">Teléfono</label>
+              <input
+                type="tel"
+                id="telefono"
+                class="form-control"
+                placeholder="+52 55 0000 0000"
+              />
+            </div>
+
+            <!-- Preferencias (fecha/hora breve) -->
+            <div class="mb-3">
+              <label for="preferencia" class="form-label"
+                >Preferencia de demo</label
+              >
+              <input
+                type="text"
+                id="preferencia"
+                class="form-control"
+                placeholder="Fecha y hora preferida (opcional)"
+              />
+            </div>
+
+            <!-- Descripción breve -->
+            <div class="mb-3">
+              <label for="descripcionDemo" class="form-label"
+                >Descripción breve del interés</label
+              >
+              <textarea
+                id="descripcionDemo"
+                class="form-control"
+                rows="4"
+                placeholder="¿Qué te interesa mostrar o probar?"
+              ></textarea>
+            </div>
+
+            <!-- Botones -->
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-success">
+                Solicitar demo
+              </button>
+              <a href="index.html" class="btn btn-outline-secondary"
+                >Volver</a
+              >
+            </div>
+          </form>
+
+          <!-- Respuesta simulada -->
+          <div id="demoResponse" class="mt-3" aria-live="polite"></div>
+        </div>
+
+        <!-- Columna derecha con resumen -->
+        <div class="col-12 col-md-4">
+          <div class="card shadow-sm mt-3 mt-md-0">
+            <div class="card-body">
+              <h5 class="card-title">¿Qué incluye la demo?</h5>
+              <ul class="mb-0">
+                <li>Análisis inicial de requerimientos</li>
+                <li>Demostración remota o presencial</li>
+                <li>Propuesta técnica y estimación</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container text-center">
+        <small>&copy; 2025 Robótica Avanzada</small>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Manejo del formulario de demo: validación básica y respuesta simulada
+      document
+        .getElementById("demoForm")
+        ?.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const empresa = document.getElementById("empresa").value.trim();
+          const email = document.getElementById("demoEmail").value.trim();
+          const responseDiv = document.getElementById("demoResponse");
+
+          if (!empresa || !email) {
+            responseDiv.innerHTML =
+              '<div class="alert alert-danger">Por favor completa Empresa/Nombre y Correo electrónico.</div>';
+            return;
+          }
+
+          responseDiv.innerHTML =
+            '<div class="alert alert-success">Solicitud recibida. Nos pondremos en contacto pronto para concretar la demo.</div>';
+          this.reset();
+        });
+    </script>
+  </body>
+</html>

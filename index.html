@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robótica Avanzada</title>
+
+    <!-- Bootstrap CSS (CDN) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Iconos opcionales (Bootstrap Icons) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.4/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Estilos personalizados para el sidebar y el layout */
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Contenedor principal: toma todo el alto visible menos la navbar */
+      #main-container {
+        display: flex;
+        flex: 1 0 auto;
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      /* Sidebar (lateral) */
+      .sidebar {
+        min-width: 220px;
+        max-width: 280px;
+        background: #f8f9fa;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        height: fit-content;
+        position: sticky;
+        top: 1rem;
+      }
+
+      /* En pantallas pequeñas el sidebar se colapsa */
+      @media (max-width: 991.98px) {
+        .sidebar {
+          display: none;
+        }
+        .sidebar.show {
+          display: block;
+          position: absolute;
+          z-index: 1030;
+          left: 1rem;
+          right: 1rem;
+        }
+      }
+
+      /* Contenido principal flexible usando grid de Bootstrap internamente */
+      .content {
+        flex: 1 1 auto;
+      }
+
+      footer {
+        background: #212529;
+        color: #fff;
+        padding: 1rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR: componente Bootstrap con nombre del sitio y enlaces principales -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <!-- Nombre del sitio -->
+        <a class="navbar-brand" href="#">Robótica Avanzada</a>
+
+        <!-- Botón para colapsar el navbar en móviles -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Alternar navegación"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Enlaces principales: Inicio, Servicios, Reseñas, Contactos -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#inicio"
+                >Inicio</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#servicios">Servicios</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#resenas">Reseñas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contacto">Contactos</a>
+            </li>
+            <!-- Botón para mostrar/ocultar sidebar en pantallas pequeñas -->
+            <li class="nav-item d-lg-none ms-2">
+              <button
+                id="toggleSidebarBtn"
+                class="btn btn-outline-light btn-sm"
+              >
+                <i class="bi bi-layout-sidebar"></i> Menú
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL: contiene sidebar y contenido, layout flexible -->
+    <div id="main-container" class="container-fluid">
+      <!-- SIDEBAR LATERAL: adaptable: visible en desktop, colapsable en móvil -->
+      <aside id="sidebar" class="sidebar shadow-sm">
+        <!-- Sección de navegación interna del sidebar -->
+        <h5 class="mb-3">Navegación</h5>
+        <nav class="nav flex-column">
+          <a class="nav-link" href="#inicio">Inicio</a>
+          <a class="nav-link" href="#servicios">Servicios</a>
+          <a class="nav-link" href="#proyectos">Proyectos</a>
+          <a class="nav-link" href="#resenas">Reseñas</a>
+          <a class="nav-link" href="#contacto">Contactos</a>
+        </nav>
+
+        <hr />
+
+        <!-- Información breve en el sidebar -->
+        <h6>Contacto rápido</h6>
+        <p class="small mb-0">Email: info@robotica-avanzada.example</p>
+        <p class="small">Tel: +52 55 0000 0000</p>
+
+        <hr />
+
+        <!-- Acciones: botones funcionales -->
+        <div class="d-grid gap-2">
+          <a href="roboticademo.html" class="btn btn-sm btn-primary"
+            >Solicitar demo</a
+          >
+          <a href="roboticafaq.html" class="btn btn-sm btn-outline-secondary"
+            >Ver FAQ</a
+          >
+        </div>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL: usa el sistema de cuadrícula de Bootstrap para organización -->
+      <main class="content">
+        <!-- Sección: Inicio -->
+        <section id="inicio" class="mb-5">
+          <div class="row align-items-center">
+            <!-- Columna izquierda: texto (en pantallas grandes ocupa 7 de 12) -->
+            <div class="col-lg-7">
+              <h1 class="display-5">Robótica Avanzada</h1>
+              <p class="lead">
+                Desarrollamos soluciones robóticas para automatización,
+                percepción y control avanzado.
+              </p>
+              <p>
+                Aplicamos visión por computadora, aprendizaje por refuerzo y
+                control adaptativo para proyectos industriales, de investigación
+                y prototipos educativos.
+              </p>
+              <div class="d-flex gap-2 mt-3">
+                <a href="#servicios" class="btn btn-primary btn-lg"
+                  >Ver servicios</a
+                >
+                <a href="#contacto" class="btn btn-outline-primary btn-lg"
+                  >Contáctanos</a
+                >
+              </div>
+            </div>
+
+            <!-- Columna derecha: tarjeta con datos rápidos (ocupa 5 de 12) -->
+            <div class="col-lg-5">
+              <div class="card shadow-sm">
+                <div class="card-body">
+                  <h5 class="card-title">Proyecto destacado</h5>
+                  <p class="card-text">
+                    Brazo robótico inteligente con control por visión y
+                    calibración automática.
+                  </p>
+                  <ul class="list-unstyled mb-0">
+                    <li><strong>Tiempo de desarrollo:</strong> 6 meses</li>
+                    <li><strong>Stack:</strong> ROS; Python; C++; OpenCV</li>
+                  </ul>
+                  <div class="mt-3">
+                    <button id="verDemoBtn" class="btn btn-success">
+                      Ver demo
+                    </button>
+                    <a href="#proyectos" class="btn btn-link">Más proyectos</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr />
+
+        <!-- Sección: Servicios -->
+        <section id="servicios" class="mb-5">
+          <h2>Servicios</h2>
+
+          <!-- Usando grid de Bootstrap: tres tarjetas en una fila en pantallas grandes -->
+          <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-2">
+            <!-- Servicio 1 -->
+            <div class="col">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h5 class="card-title">Integración de sistemas robóticos</h5>
+                  <p class="card-text">
+                    Diseño e integración de hardware y software para líneas de
+                    producción automatizadas.
+                  </p>
+                  <a href="#contacto" class="btn btn-primary btn-sm"
+                    >Solicitar cotización</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Servicio 2 -->
+            <div class="col">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h5 class="card-title">
+                    Percepción y visión por computadora
+                  </h5>
+                  <p class="card-text">
+                    Sistemas de inspección y localización basados en redes
+                    neuronales y OpenCV.
+                  </p>
+                  <a href="#contacto" class="btn btn-primary btn-sm"
+                    >Más información</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Servicio 3 -->
+            <div class="col">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h5 class="card-title">Control y simulación</h5>
+                  <p class="card-text">
+                    Controladores adaptativos, simulación en Gazebo y pruebas
+                    HIL (hardware-in-the-loop).
+                  </p>
+                  <a href="#proyectos" class="btn btn-primary btn-sm"
+                    >Ver casos</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr />
+
+        <!-- Sección: Proyectos (grid con imágenes de ejemplo) -->
+        <section id="proyectos" class="mb-5">
+          <h2>Proyectos</h2>
+
+          <div class="row g-3 mt-2">
+            <!-- Cada tarjeta ocupa 6 columnas en md, 4 en lg -->
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="card">
+                <img
+                  src="https://picsum.photos/seed/robot1/600/300"
+                  class="card-img-top"
+                  alt="Proyecto 1"
+                />
+                <div class="card-body">
+                  <h5 class="card-title">Inspector móvil autónomo</h5>
+                  <p class="card-text">
+                    Plataforma móvil con SLAM y detección de anomalías.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="card">
+                <img
+                  src="https://picsum.photos/seed/robot2/600/300"
+                  class="card-img-top"
+                  alt="Proyecto 2"
+                />
+                <div class="card-body">
+                  <h5 class="card-title">Brazo colaborativo</h5>
+                  <p class="card-text">
+                    Interacción segura con operadores y control por
+                    fuerza/torque.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="card">
+                <img
+                  src="https://picsum.photos/seed/robot3/600/300"
+                  class="card-img-top"
+                  alt="Proyecto 3"
+                />
+                <div class="card-body">
+                  <h5 class="card-title">Drone de inspección</h5>
+                  <p class="card-text">
+                    Percepción aérea y análisis automático de estructuras.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr />
+
+        <!-- Sección: Reseñas -->
+        <section id="resenas" class="mb-5">
+          <h2>Reseñas</h2>
+
+          <!-- Lista de reseñas organizada con grid (cada reseña en tarjeta) -->
+          <div class="row row-cols-1 row-cols-md-2 g-3 mt-2">
+            <div class="col">
+              <div class="card p-3">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="flex-grow-1">
+                    <h6 class="mb-1">Empresa ABC</h6>
+                    <p class="small text-muted mb-1">
+                      Integración de línea automatizada
+                    </p>
+                    <p class="mb-0">
+                      "Excelente trabajo, solución robusta y puesta en marcha
+                      puntual."
+                    </p>
+                  </div>
+                  <div class="text-warning">★ ★ ★ ★ ☆</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card p-3">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="flex-grow-1">
+                    <h6 class="mb-1">Laboratorio XYZ</h6>
+                    <p class="small text-muted mb-1">
+                      Proyecto de investigación
+                    </p>
+                    <p class="mb-0">
+                      "Equipo con experiencia; buen soporte para reproducir
+                      resultados."
+                    </p>
+                  </div>
+                  <div class="text-warning">★ ★ ★ ★ ★</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr />
+
+        <!-- Sección: Contacto con FORMULARIO DE COMENTARIOS (mínimo 3 campos + botón Enviar) -->
+        <section id="contacto" class="mb-5">
+          <h2>Contactos</h2>
+          <p>
+            Envía tus dudas o solicita una propuesta. Responderemos en menos de
+            48 horas.
+          </p>
+
+          <!-- Formulario: Nombre, Correo electrónico, Mensaje, botón enviar -->
+          <form id="contactForm" class="mt-3">
+            <div class="row g-3">
+              <!-- Campo: Nombre -->
+              <div class="col-12 col-md-6">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  class="form-control"
+                  placeholder="Tu nombre"
+                  required
+                />
+              </div>
+
+              <!-- Campo: Correo electrónico -->
+              <div class="col-12 col-md-6">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="tu@ejemplo.com"
+                  required
+                />
+              </div>
+
+              <!-- Campo: Mensaje -->
+              <div class="col-12">
+                <label for="mensaje" class="form-label">Mensaje</label>
+                <textarea
+                  id="mensaje"
+                  class="form-control"
+                  rows="5"
+                  placeholder="Escribe tu mensaje..."
+                  required
+                ></textarea>
+              </div>
+
+              <!-- Botones del formulario -->
+              <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Enviar</button>
+                <button type="reset" class="btn btn-outline-secondary">
+                  Limpiar
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Área donde se mostrará una confirmación simulada tras enviar -->
+          <div id="formResponse" class="mt-3" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto">
+      <div class="container text-center">
+        <small
+          >&copy; 2025 Robótica Avanzada. Todos los derechos reservados.</small
+        >
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS (Popper incluido) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      /* ------------------------------
+       SCRIPTS FUNCIONALES Y COMENTADOS
+       - Control de apertura del sidebar en pantallas pequeñas
+       - Manejo del formulario (validación básica y respuesta simulada)
+       - Botones y enlaces que "funcionan" (scroll suave y acciones)
+       ------------------------------ */
+
+      // Botón para alternar sidebar en pantallas pequeñas
+      const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
+      const sidebar = document.getElementById("sidebar");
+      toggleSidebarBtn?.addEventListener("click", function () {
+        // Alterna la clase 'show' para hacer visible el sidebar en móvil
+        sidebar.classList.toggle("show");
+      });
+
+      // Botón "Ver demo" en la sección de inicio: muestra alerta modal simulada
+      document
+        .getElementById("verDemoBtn")
+        ?.addEventListener("click", function () {
+          // Usamos un toast sencillo creado dinámicamente para demostrar acción
+          const toastEl = document.createElement("div");
+          toastEl.className =
+            "toast align-items-center text-bg-success border-0 position-fixed bottom-0 end-0 m-3";
+          toastEl.role = "alert";
+          toastEl.innerHTML =
+            '<div class="d-flex"><div class="toast-body">Demostración iniciada (simulada).</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button></div>';
+          document.body.appendChild(toastEl);
+          const bsToast = new bootstrap.Toast(toastEl, { delay: 2500 });
+          bsToast.show();
+          // Remover el elemento después de ocultarse
+          toastEl.addEventListener("hidden.bs.toast", () => toastEl.remove());
+        });
+
+      // Botón FAQ del sidebar: desplazamiento a la sección reseñas (simula abrir FAQ)
+      document
+        .getElementById("openFaqBtn")
+        ?.addEventListener("click", function () {
+          // Scroll suave a reseñas
+          document
+            .querySelector("#resenas")
+            ?.scrollIntoView({ behavior: "smooth" });
+        });
+
+      // Todas las anclas internas usan scroll suave: agregamos comportamiento a los enlaces del documento
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", function (e) {
+          const targetId = this.getAttribute("href").slice(1);
+          const target = document.getElementById(targetId);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth" });
+            // Si estamos en móvil, ocultar sidebar para mejorar UX
+            if (window.innerWidth < 992 && sidebar.classList.contains("show")) {
+              sidebar.classList.remove("show");
+            }
+          }
+        });
+      });
+
+      // Manejo del formulario: evitamos envío real y mostramos confirmación en pantalla
+      document
+        .getElementById("contactForm")
+        ?.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Validación básica: comprobar que campos requeridos no estén vacíos
+          const nombre = document.getElementById("nombre").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const mensaje = document.getElementById("mensaje").value.trim();
+          const responseDiv = document.getElementById("formResponse");
+
+          if (!nombre || !email || !mensaje) {
+            responseDiv.innerHTML =
+              '<div class="alert alert-danger">Por favor completa todos los campos requeridos.</div>';
+            return;
+          }
+
+          // Simular envío: mostrar respuesta de éxito y limpiar el formulario
+          responseDiv.innerHTML =
+            '<div class="alert alert-success">Gracias, tu mensaje ha sido recibido. Te contactaremos pronto.</div>';
+          this.reset();
+        });
+
+      // Mejoras de accesibilidad: cerrar sidebar si se hace click fuera de él en móviles
+      document.addEventListener("click", function (e) {
+        if (window.innerWidth < 992 && sidebar.classList.contains("show")) {
+          if (
+            !sidebar.contains(e.target) &&
+            !toggleSidebarBtn.contains(e.target)
+          ) {
+            sidebar.classList.remove("show");
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
